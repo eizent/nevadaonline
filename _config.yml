@@ -63,7 +63,7 @@ author:
     - label: "Nevada Online"
       icon: "fas fa-fw fa-link"
       url: "https://nevadaonline.unr.edu"
-    - label: "Twitter"
+    - label: "Email"
       icon: "fab fa-fw fa-envelope-square"
       url: "mailto:nevadaonline@unr.edu"
     - label: "Instagram"
@@ -83,8 +83,8 @@ defaults:
       author_profile: true
       read_time: true
       comments: true
-      share: true
-      related: true
+      share: false
+      related: false
   # _pages
   - scope:
       path: "_pages"
