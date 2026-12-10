@@ -2,6 +2,12 @@
 permalink: /resources/
 title: "Resources"
 ---
+Please use these resources to help guide your online course design. 
+
+## Accessibility 
+- Check accessibility on your slides with [WebAim's Contrast Checker](https://webaim.org/resources/contrastchecker/){:target="_blank"}
+## Quizzes and Exams 
+- [Active Learning](https://www.pnas.org/doi/10.1073/pnas.1319030111){:target="_blank"}
 
 ## Responsible AI Usage 
 ### Use in Course Development
@@ -9,8 +15,5 @@ title: "Resources"
 
 ### Student Usage and Cheating 
 - Resource
-## Quizzes and Exams 
-- Resource
-- resource 
-## Identity Verification 
-- Resource 
+
+![Nevada Online horizontal logo](/assets/images/nvo_horizontal.jpg)
