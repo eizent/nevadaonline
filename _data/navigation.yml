@@ -3,5 +3,10 @@ main:
     url: /posts/
   - title: "Resources"
     url: /resources/
+        subfoldertiems:
+      - title: "AI in Course Development"
+        url: "/ai/"
+      - title: "Getting Started"
+        url: "/start/"
   - title: "About"
     url: /about/
