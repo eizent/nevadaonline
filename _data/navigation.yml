@@ -5,10 +5,3 @@ main:
     url: /about/
   - title: "Resources"
     url: /resources/
-        subfolderitems:
-      - title: "AI in Course Development"
-        url: "/ai/"
-      - title: "Getting Started"
-        url: "/start/"
-      - title: "Accessibility"
-        url:"/accessibility/
