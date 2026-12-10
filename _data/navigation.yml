@@ -3,7 +3,7 @@ main:
     url: /posts/
   - title: "Resources"
     url: /resources/
-        subfoldertiems:
+        subfolderitems:
       - title: "AI in Course Development"
         url: "/ai/"
       - title: "Getting Started"
