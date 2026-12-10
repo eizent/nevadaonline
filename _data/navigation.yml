@@ -8,5 +8,7 @@ main:
         url: "/ai/"
       - title: "Getting Started"
         url: "/start/"
+      - title: "Accessibility"
+        url:"/accessibility/
   - title: "About"
     url: /about/
