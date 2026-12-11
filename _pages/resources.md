@@ -1,6 +1,7 @@
 ---
 permalink: /resources/
 title: "Resources"
+sidebar: false
 ---
 Please use these resources to help guide your online course design. 
 
