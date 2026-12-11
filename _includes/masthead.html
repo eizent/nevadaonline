@@ -1,0 +1,276 @@
+{% assign locale = include.locale | default: site.locale %}
+{% capture logo_path %}{{ site.logo }}{% endcapture %}
+
+<style>
+  /* Resources dropdown */
+  .greedy-nav .masthead__menu-item.has-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+  }
+
+  .greedy-nav .dropdown-toggle {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin: 0;
+    padding: 0.4em;
+  }
+
+  .greedy-nav .dropdown-toggle:hover {
+    background: transparent;
+  }
+
+  .greedy-nav .dropdown-toggle:focus-visible {
+    outline: 2px solid #0066cc;
+    outline-offset: 2px;
+  }
+
+  .greedy-nav .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    display: block;
+    min-width: 230px;
+    margin: 0;
+    padding: 0.4em 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    list-style: none;
+  }
+
+  .greedy-nav .dropdown-menu[hidden] {
+    display: none !important;
+  }
+
+  .greedy-nav .dropdown-menu li {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .greedy-nav .dropdown-menu li a {
+    display: block;
+    padding: 0.7em 1em;
+    color: #333;
+    font-size: 0.9em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .greedy-nav .dropdown-menu li a:hover,
+  .greedy-nav .dropdown-menu li a:focus-visible {
+    background: #f2f2f2;
+    color: #111;
+  }
+
+  /* Prevent the dropdown from being clipped */
+  .masthead,
+  .masthead__inner-wrap,
+  .masthead__menu,
+  .greedy-nav {
+    overflow: visible;
+  }
+</style>
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+
+      <nav id="site-nav"
+           class="greedy-nav"
+           aria-label="Primary navigation">
+
+        {% unless logo_path == empty %}
+          <a class="site-logo" href="{{ '/' | relative_url }}">
+            <img src="{{ logo_path | relative_url }}"
+                 alt="{{ site.masthead_title | default: site.title }}">
+          </a>
+        {% endunless %}
+
+        <a class="site-title" href="{{ '/' | relative_url }}">
+          {{ site.masthead_title | default: site.title | escape_once | strip }}
+
+          {% if site.subtitle %}
+            <span class="site-subtitle">
+              {{ site.subtitle | escape_once | strip }}
+            </span>
+          {% endif %}
+        </a>
+
+        <ul class="visible-links">
+
+          {% for link in site.data.navigation.main %}
+
+            <li class="masthead__menu-item{% if link.children %} has-dropdown{% endif %}">
+
+              <a href="{{ link.url | relative_url }}"
+                 {% if link.description %}
+                   title="{{ link.description | escape }}"
+                 {% endif %}
+                 {% if link.target %}
+                   target="{{ link.target }}"
+                 {% endif %}>
+                {{ link.title }}
+              </a>
+
+              {% if link.children %}
+
+                <button
+                  class="dropdown-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="submenu-{{ forloop.index }}"
+                  aria-label="Toggle {{ link.title | escape }} submenu">
+                  &#9662;
+                </button>
+
+                <ul class="dropdown-menu"
+                    id="submenu-{{ forloop.index }}"
+                    hidden>
+
+                  {% for child in link.children %}
+
+                    <li>
+                      <a href="{{ child.url | relative_url }}">
+                        {{ child.title }}
+                      </a>
+                    </li>
+
+                  {% endfor %}
+
+                </ul>
+
+              {% endif %}
+
+            </li>
+
+          {% endfor %}
+
+        </ul>
+
+        {% if site.search == true %}
+          <button class="search__toggle" type="button">
+            <span class="visually-hidden">
+              {{ site.data.ui-text[locale].search_label | default: "Toggle search" }}
+            </span>
+            <i class="fas fa-search"></i>
+          </button>
+        {% endif %}
+
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">
+            {{ site.data.ui-text[locale].menu_label | default: "Toggle menu" }}
+          </span>
+          <div class="navicon"></div>
+        </button>
+
+        <ul class="hidden-links hidden"></ul>
+
+      </nav>
+
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const nav = document.getElementById("site-nav");
+
+  if (!nav) return;
+
+  const dropdowns = nav.querySelectorAll(
+    ".masthead__menu-item.has-dropdown"
+  );
+
+  function closeDropdowns() {
+
+    dropdowns.forEach(function (dropdown) {
+
+      const button = dropdown.querySelector(".dropdown-toggle");
+      const menu = dropdown.querySelector(".dropdown-menu");
+
+      if (!button || !menu) return;
+
+      button.setAttribute("aria-expanded", "false");
+      menu.hidden = true;
+
+    });
+
+  }
+
+  dropdowns.forEach(function (dropdown) {
+
+    const button = dropdown.querySelector(".dropdown-toggle");
+    const menu = dropdown.querySelector(".dropdown-menu");
+
+    if (!button || !menu) return;
+
+    button.addEventListener("click", function (event) {
+
+      event.stopPropagation();
+
+      const isOpen =
+        button.getAttribute("aria-expanded") === "true";
+
+      closeDropdowns();
+
+      if (!isOpen) {
+        button.setAttribute("aria-expanded", "true");
+        menu.hidden = false;
+      }
+
+    });
+
+  });
+
+  document.addEventListener("click", function (event) {
+
+    if (!event.target.closest(
+      ".masthead__menu-item.has-dropdown"
+    )) {
+      closeDropdowns();
+    }
+
+  });
+
+  document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+
+      dropdowns.forEach(function (dropdown) {
+
+        const button = dropdown.querySelector(".dropdown-toggle");
+
+        if (button &&
+            button.getAttribute("aria-expanded") === "true") {
+
+          closeDropdowns();
+          button.focus();
+
+        }
+
+      });
+
+    }
+
+  });
+
+  nav.addEventListener("focusout", function (event) {
+
+    if (!nav.contains(event.relatedTarget)) {
+      closeDropdowns();
+    }
+
+  });
+
+});
+</script>
