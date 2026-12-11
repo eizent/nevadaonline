@@ -1,6 +1,8 @@
 main:
   - title: "Posts"
     url: /posts/
+  - title: "About"
+    url: /about/
   - title: "Resources"
     url: /resources/
     subfolderitems:

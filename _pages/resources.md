@@ -9,11 +9,18 @@ Please use these resources to help guide your online course design.
 ## Quizzes and Exams 
 - [Active Learning](https://www.pnas.org/doi/10.1073/pnas.1319030111){:target="_blank"}
 
-## Responsible AI Usage 
+## Accessibility
+- [WebAim Contrast Checker](https://webaim.org/resources/contrastchecker/){:target="_blank"}
+
+## Quizzes and Exams 
+- Resource
+- Resource 
+
+## Responsible AI Usage
 ### Use in Course Development
 - Resource
 
 ### Student Usage and Cheating 
 - Resource
 
-![Nevada Online horizontal logo](/assets/images/nvo_horizontal.jpg)
+![Nevada Online logo](/assets/images/nvo_horizontal.jpg)
