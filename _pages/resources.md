@@ -16,4 +16,4 @@ Please use these resources to help guide your online course design.
 ### Student Usage and Cheating 
 - Resource
 
-![Nevada Online logo](/assets/images/nvo_horizontal.jpg)
+![Nevada Online logo]({{site.baseurl}}/assets/images/nvo_horizontal.jpg)
