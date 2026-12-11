@@ -7,4 +7,4 @@ Nevada Online empowers diverse learners of all ages and backgrounds to achieve t
 
 We are a team of Instructional Designers and Technologists, Multimedia Creators, and more who work with faculty to develop engaging online learning experiences. 
 
-![Nevada Online logo](assets/images/nvo_horizontal.jpg)
+![Nevada Online logo](/assets/images/nvo_horizontal.jpg)
