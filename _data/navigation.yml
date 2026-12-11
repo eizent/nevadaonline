@@ -2,13 +2,17 @@ main:
   - title: "Posts"
     url: /posts/
 
+  - title: "Faculty Spotlight"
+    url: /faculty/
+
   - title: "About"
     url: /about/
 
   - title: "Resources"
     url: /resources/
     children:
-      - title: "AI in Course Development"
-        url: "/ai/"
       - title: "Getting Started"
-        url: "/start/"
+        url: /start/
+      - title: "AI in Course Development"
+        url: /ai/
+
